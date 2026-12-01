@@ -12,7 +12,6 @@ import {
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { TopBar } from "@/components/TopBar";
 import { Button } from "@/components/ui/button";
 import { useFormatters } from "@/lib/store";
 import { useIntegrations as useListIntegrations } from "@/api/hooks";
@@ -103,10 +102,6 @@ export default function IntegrationsHub() {
 
   return (
     <>
-      <TopBar
-        title="Integrations"
-        subtitle="Connect your store and its orders come in by themselves"
-      />
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-4 sm:px-8 sm:py-6">
         <div className="rounded-2xl border border-card-border bg-card/40 p-4 shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

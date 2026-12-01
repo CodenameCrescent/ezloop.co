@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { TopBar } from "@/components/TopBar";
 import { SUPPORT_EMAIL } from "@/lib/legal";
 import {
   LayoutDashboard,
@@ -84,7 +83,6 @@ const faqs = [
 export default function Help() {
   return (
     <>
-      <TopBar title="Help" subtitle="How everything works" />
       <div className="space-y-8 px-8 py-6">
         <section>
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">

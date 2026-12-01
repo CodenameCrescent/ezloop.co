@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Info } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
 import { MoneyTabBar } from "@/components/MoneyTabBar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ChartFrame } from "@/components/charts/ChartFrame";
@@ -33,7 +32,7 @@ import { ACCOUNTING_BASES, BASIS_LABELS, LADDER_LABELS, type AccountingBasis } f
  * (CLAUDE.md), and this page does not paraphrase it.
  *
  * Two bugs died in this rewrite: the page rendered TWO date filters bound to
- * the same global period (TopBar's PageHeader already carries one), and it was
+ * the same global period (the layout's header already carries one), and it was
  * written in a second token system (shadcn classes and the legacy pl-glass
  * alias) that themed through a different code path from every other page.
  */
@@ -182,7 +181,6 @@ export default function ProfitLoss() {
 
   return (
     <>
-      <TopBar title="Profit & Loss" subtitle="Your profit ladder for the selected period." />
       <MoneyTabBar />
       <div className="app-page-shell">
         <Stagger className="space-y-5" step={0.05}>

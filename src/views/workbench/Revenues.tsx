@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ChevronRight, FileUp, Plus } from "lucide-react";
-import { PageHeader } from "@/components/PageHeader";
+import { HeaderActions } from "@/components/shell/HeaderSlots";
 import { ImportDialog } from "@/views/imports/ImportDialog";
 import { CatalogTrendChart } from "@/components/CatalogTrendChart";
 import { Tag } from "@/components/Tag";
@@ -200,22 +200,16 @@ export default function WorkbenchRevenues() {
   return (
     <>
       <div className="app-page-shell">
-        <PageHeader
-          title="Revenue"
-          subtitle="Everything your business earns money from, and what each one costs you."
-          actions={
-            <>
-              <Button onClick={() => { setEditItem(null); setDialogOpen(true); }}>
-                <Plus className="h-4 w-4" /> Add revenue
-              </Button>
-              {/* Secondary, and second: adding one stays the main way in, and a
-                  spreadsheet is the other one. */}
-              <Button variant="outline" onClick={() => setImportOpen(true)}>
-                <FileUp className="h-4 w-4" /> Import
-              </Button>
-            </>
-          }
-        />
+        <HeaderActions primary>
+          <Button onClick={() => { setEditItem(null); setDialogOpen(true); }}>
+            <Plus className="h-4 w-4" /> Add revenue
+          </Button>
+          {/* Secondary, and second: adding one stays the main way in, and a
+              spreadsheet is the other one. */}
+          <Button variant="outline" onClick={() => setImportOpen(true)}>
+            <FileUp className="h-4 w-4" /> Import
+          </Button>
+        </HeaderActions>
         <div className="space-y-4">
         <CatalogTrendChart metric="revenue" />
 

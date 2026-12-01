@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
-import { PageHeader } from "@/components/PageHeader";
+import { HeaderActions } from "@/components/shell/HeaderSlots";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StatStrip, StatTile } from "@/components/StatTile";
 import { Surface } from "@/components/Surface";
@@ -138,16 +138,12 @@ export default function AdSpend() {
 
   return (
     <div className="app-page-shell">
-      <PageHeader
-        title="Ad spend"
-        subtitle="What you paid to bring customers in. It comes straight off your profit."
-        actions={
-          <Button onClick={() => setOpen(true)}>
-            <Plus className="mr-1.5 h-4 w-4" />
-            Log spend
-          </Button>
-        }
-      />
+      <HeaderActions primary>
+        <Button onClick={() => setOpen(true)}>
+          <Plus className="mr-1.5 h-4 w-4" />
+          Log spend
+        </Button>
+      </HeaderActions>
 
       <StatStrip columns={3} className="mb-8">
         {/* The tiles used to answer every non-settled state with the same em

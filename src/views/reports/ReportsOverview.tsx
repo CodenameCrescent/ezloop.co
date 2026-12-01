@@ -1,7 +1,7 @@
 import { FileText, FileSpreadsheet, TrendingUp, Receipt, DollarSign, Percent } from "lucide-react";
 import { exportExcel, exportPDF } from "@/lib/exportReport";
 import { LADDER_LABELS } from "@workspace/domain";
-import { TopBar } from "@/components/TopBar";
+import { HeaderActions } from "@/components/shell/HeaderSlots";
 import { Button } from "@/components/ui/button";
 import { type RangePreset, RANGE_OPTIONS, StatPill, ExportCard, useReportsOverviewLogic } from "./ReportsOverview.parts/UseReportsOverviewLogic";
 
@@ -50,74 +50,70 @@ export default function ReportsOverview() {
 
   return (
     <>
-      <TopBar
-        title="Reports"
-        subtitle="Export profit summaries for your accountant or business partner"
-        primaryAction={
-          <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-            {/* Shown beside the buttons only where there is measurably room.
-                The header's actions box does not shrink (`PageHeader.tsx:57`),
-                so this one sentence pushed the period filter off the right
-                edge — and on the error path that state never clears by itself,
-                so the header stayed broken until the page was reloaded.
+      <HeaderActions primary>
+        <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+          {/* Shown beside the buttons only where there is measurably room.
+              The header's actions box does not shrink (`shell/AppHeader.tsx`),
+              so this one sentence pushed the period filter off the right
+              edge — and on the error path that state never clears by itself,
+              so the header stayed broken until the page was reloaded.
 
-                `2xl`, not `lg`, and the difference is not a guess: `lg` is
-                exactly where the sidebar appears and takes 268px, so the
-                header is NARROWER at 1024px than at 900px.
+              `2xl`, not `lg`, and the difference is not a guess: `lg` is
+              exactly where the sidebar appears and takes 268px, so the
+              header is NARROWER at 1024px than at 900px.
 
-                It was `xl` until the wording moved to `figureState`, and that
-                is the trap worth naming: the breakpoint had been measured
-                against "This period's figures could not be loaded" and fitted
-                at 1280 with 24px to spare. The new sentence — "Couldn't load
-                this period's figures — the server didn't answer." — is 351px
-                wide, half as wide again, and 24px of headroom does not absorb
-                that. Because this box is `shrink-0`, the overflow is paid by
-                the title beside it rather than by the sentence: measured with
-                the current string, the title block gets 0px at 1280 (the page
-                heading disappears outright), 69px at 1366, 143px at 1440 and
-                239px at 1536, which is the first width where the heading and
-                its subtitle read normally. A breakpoint is measured against a
-                specific string, so it belongs next to that string — change one
-                and this number is void.
+              It was `xl` until the wording moved to `figureState`, and that
+              is the trap worth naming: the breakpoint had been measured
+              against "This period's figures could not be loaded" and fitted
+              at 1280 with 24px to spare. The new sentence — "Couldn't load
+              this period's figures — the server didn't answer." — is 351px
+              wide, half as wide again, and 24px of headroom does not absorb
+              that. Because this box is `shrink-0`, the overflow is paid by
+              the title beside it rather than by the sentence: measured with
+              the current string, the title block gets 0px at 1280 (the page
+              heading disappears outright), 69px at 1366, 143px at 1440 and
+              239px at 1536, which is the first width where the heading and
+              its subtitle read normally. A breakpoint is measured against a
+              specific string, so it belongs next to that string — change one
+              and this number is void.
 
-                Nothing is lost below `2xl`: the same sentence renders above the
-                two export cards a screen down, where it explains both
-                greyed-out buttons with room to breathe. `aria-describedby`
-                still reads it out at every width, because an accessible
-                description is taken from a referenced element even when that
-                element is `display:none`. */}
-            {exportBlockedReason && (
-              <span
-                id={headerReasonId}
-                className="hidden text-xs text-muted-foreground 2xl:inline"
-              >
-                {exportBlockedReason}
-              </span>
-            )}
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                className="gap-2"
-                disabled={!reportPayload}
-                aria-describedby={exportBlockedReason ? headerReasonId : undefined}
-                onClick={() => reportPayload && exportExcel(reportPayload)}
-              >
-                <FileSpreadsheet className="h-4 w-4 text-[color:var(--pl-green)]" />
-                Excel
-              </Button>
-              <Button
-                className="gap-2"
-                disabled={!reportPayload}
-                aria-describedby={exportBlockedReason ? headerReasonId : undefined}
-                onClick={() => reportPayload && exportPDF(reportPayload)}
-              >
-                <FileText className="h-4 w-4" />
-                PDF
-              </Button>
-            </div>
+              Nothing is lost below `2xl`: the same sentence renders above the
+              two export cards a screen down, where it explains both
+              greyed-out buttons with room to breathe. `aria-describedby`
+              still reads it out at every width, because an accessible
+              description is taken from a referenced element even when that
+              element is `display:none`. */}
+          {exportBlockedReason && (
+            <span
+              id={headerReasonId}
+              className="hidden text-xs text-muted-foreground 2xl:inline"
+            >
+              {exportBlockedReason}
+            </span>
+          )}
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              className="gap-2"
+              disabled={!reportPayload}
+              aria-describedby={exportBlockedReason ? headerReasonId : undefined}
+              onClick={() => reportPayload && exportExcel(reportPayload)}
+            >
+              <FileSpreadsheet className="h-4 w-4 text-[color:var(--pl-green)]" />
+              Excel
+            </Button>
+            <Button
+              className="gap-2"
+              disabled={!reportPayload}
+              aria-describedby={exportBlockedReason ? headerReasonId : undefined}
+              onClick={() => reportPayload && exportPDF(reportPayload)}
+            >
+              <FileText className="h-4 w-4" />
+              PDF
+            </Button>
           </div>
-        }
-      />
+        </div>
+      </HeaderActions>
 
       <div className="space-y-6 px-4 py-4 sm:px-8 sm:py-6">
         {/* Range selector */}

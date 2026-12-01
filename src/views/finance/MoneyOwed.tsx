@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Check, Loader2, Wallet } from "lucide-react";
 import type { EndpointResponse, getOwed, OwedStateShape } from "@workspace/api-contract";
-import { TopBar } from "@/components/TopBar";
 import { MoneyTabBar } from "@/components/MoneyTabBar";
 import { Surface } from "@/components/Surface";
 import { Reveal, Stagger } from "@/components/Reveal";
@@ -264,10 +263,6 @@ export default function MoneyOwed() {
 
   return (
     <>
-      <TopBar
-        title="Money owed"
-        subtitle="Everything outstanding right now, in both directions"
-      />
       <MoneyTabBar />
       <div className="app-page-shell">
         <Surface variant="hero" padding="md">

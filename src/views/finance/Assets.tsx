@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Package, Trash2 } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
 import { MoneyTabBar } from "@/components/MoneyTabBar";
 import { Surface } from "@/components/Surface";
 import { Reveal, Stagger } from "@/components/Reveal";
@@ -34,10 +33,6 @@ export default function Assets() {
 
   return (
     <>
-      <TopBar
-        title="What you own"
-        subtitle="Big purchases still being used up, and what went to waste"
-      />
       <MoneyTabBar />
       <div className="app-page-shell">
         <Stagger className="space-y-5">

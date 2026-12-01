@@ -1,4 +1,3 @@
-import { TopBar } from "@/components/TopBar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -43,10 +42,6 @@ export default function SettingsPage() {
 
   return (
     <>
-      <TopBar
-        title="Settings"
-        subtitle="Preferences and your data"
-      />
       <div className="app-page-shell">
         {/* The Light / Dark / System switch is gone: the app is light-only by
             decision (DESIGN.md), and a control that changes nothing costs

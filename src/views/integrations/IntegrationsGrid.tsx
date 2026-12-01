@@ -3,7 +3,7 @@ import { Loader2, type LucideIcon } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { TopBar } from "@/components/TopBar";
+import { HeaderTitle } from "@/components/shell/HeaderSlots";
 import { Button } from "@/components/ui/button";
 import { useIntegrations as useListIntegrations } from "@/api/hooks";
 import { figureState, figureStateSentence } from "@/lib/figureState";
@@ -101,7 +101,7 @@ export function IntegrationsGrid({
 
   return (
     <>
-      <TopBar title={title} />
+      <HeaderTitle>{title}</HeaderTitle>
       <div className="px-4 py-4 sm:px-8 sm:py-6 space-y-6 max-w-5xl">
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted shrink-0">

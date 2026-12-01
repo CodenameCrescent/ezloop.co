@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { TrendingUp, Wallet, ReceiptText, BarChart3 } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
 import { useFormatters } from "@/lib/store";
 import { buildPeriodRange } from "@/lib/period";
 import { toApiRange, usePnl } from "@/api/hooks";
@@ -65,10 +64,6 @@ export default function Forecasts() {
 
   return (
     <>
-      <TopBar
-        title="Forecasts"
-        subtitle="Simple end-of-month projections based on the current pace."
-      />
       <div className="app-page-shell">
         {stateSentence && (
           <p className="t-secondary text-[color:var(--pl-amber)]">{stateSentence}</p>

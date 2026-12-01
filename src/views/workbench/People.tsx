@@ -1,5 +1,5 @@
 import { FileUp, Plus, RefreshCw, Search, Users2, Store, Briefcase, GitMerge, AlertTriangle } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
+import { HeaderActions } from "@/components/shell/HeaderSlots";
 import { ImportDialog } from "@/views/imports/ImportDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -66,35 +66,31 @@ export default function WorkbenchPeople() {
 
   return (
     <>
-      <TopBar
-        title="People"
-        subtitle="Customers, vendors, and employees — with lifetime value derived from the ledger."
-        primaryAction={
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              size="sm"
-              className="gap-2"
-              onClick={() => {
-                setEditing(null);
-                setAddOpen(true);
-              }}
-            >
-              <Plus className="h-4 w-4" />
-              Add {kind}
-            </Button>
-            {/* Secondary, and second: adding one stays the main way in, and a
-                spreadsheet is the other one. */}
-            <Button variant="outline" size="sm" className="gap-2" onClick={() => setImportOpen(true)}>
-              <FileUp className="h-4 w-4" />
-              Import
-            </Button>
-            <Button variant="outline" size="sm" className="gap-2" onClick={() => peopleQuery.refetch()}>
-              <RefreshCw className="h-4 w-4" />
-              Refresh
-            </Button>
-          </div>
-        }
-      />
+      <HeaderActions primary>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            size="sm"
+            className="gap-2"
+            onClick={() => {
+              setEditing(null);
+              setAddOpen(true);
+            }}
+          >
+            <Plus className="h-4 w-4" />
+            Add {kind}
+          </Button>
+          {/* Secondary, and second: adding one stays the main way in, and a
+              spreadsheet is the other one. */}
+          <Button variant="outline" size="sm" className="gap-2" onClick={() => setImportOpen(true)}>
+            <FileUp className="h-4 w-4" />
+            Import
+          </Button>
+          <Button variant="outline" size="sm" className="gap-2" onClick={() => peopleQuery.refetch()}>
+            <RefreshCw className="h-4 w-4" />
+            Refresh
+          </Button>
+        </div>
+      </HeaderActions>
 
       <div className="app-page-shell">
         {/* Tabs */}

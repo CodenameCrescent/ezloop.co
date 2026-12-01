@@ -140,6 +140,34 @@ export function useTransactions(query: Record<string, string | number | undefine
   });
 }
 
+/**
+ * Every transaction in the range, walking `nextCursor` 200 rows at a time (the
+ * contract's page cap). Keyed under "transactions" so money invalidation still
+ * refreshes it. A cursor the server no longer finds restarts at page one, so a
+ * page that adds no new id ends the walk instead of looping.
+ */
+export function useAllTransactions(range: Range) {
+  return useQuery({
+    queryKey: ["transactions", { ...range, all: true }],
+    queryFn: async () => {
+      const seen = new Set<string>();
+      const items: Awaited<ReturnType<typeof api.listTransactions>>["items"] = [];
+      let cursor: string | undefined;
+      do {
+        const res = await api.listTransactions({ query: { ...range, limit: 200, ...(cursor ? { cursor } : {}) } });
+        const before = items.length;
+        for (const t of res.items) {
+          if (seen.has(t.id)) continue;
+          seen.add(t.id);
+          items.push(t);
+        }
+        cursor = items.length > before ? (res.nextCursor ?? undefined) : undefined;
+      } while (cursor);
+      return { items };
+    },
+  });
+}
+
 export function useTransaction(id: string | null) {
   return useQuery({
     queryKey: ["transaction", id],

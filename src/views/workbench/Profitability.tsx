@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, Info } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGlobalPeriod } from "@/lib/globalPeriod";
 import { useFormatters } from "@/lib/store";
@@ -40,7 +39,6 @@ export default function Profitability() {
 
   return (
     <>
-      <TopBar title="What's worth having" subtitle="Which clients and products actually make you money." />
       <div className="app-page-shell space-y-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex gap-1 rounded-lg bg-muted/40 p-1">

@@ -2,6 +2,8 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Sidebar } from "./Sidebar";
 import { MobileBottomNav } from "./MobileBottomNav";
+import { AppHeader } from "./shell/AppHeader";
+import { HeaderSlotsProvider } from "./shell/HeaderSlots";
 import { DUR, EASE_OUT, useMotionPrefs } from "@/lib/motion";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -12,12 +14,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="flex h-[100dvh] w-full overflow-hidden bg-background text-foreground">
       <Sidebar />
       {/* scrollbar-gutter keeps the scrollbar's width reserved even on short
-          pages, so the period filter in PageHeader lands on the same pixel
+          pages, so the period filter in the header lands on the same pixel
           whether or not the page happens to scroll. */}
       <main
         className="app-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto pb-24 sm:pb-0"
         style={{ scrollbarGutter: "stable" }}
       >
+        <HeaderSlotsProvider>
+        {/* Outside the keyed fade below, so it stays put across navigation
+            while only its contents change. */}
+        <AppHeader />
         {/*
           One short fade per navigation, keyed on the route.
 
@@ -34,6 +40,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         >
           {children}
         </motion.div>
+        </HeaderSlotsProvider>
       </main>
       <MobileBottomNav />
     </div>

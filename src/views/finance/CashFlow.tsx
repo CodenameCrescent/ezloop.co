@@ -1,5 +1,4 @@
 import { AlertTriangle } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
 import { MoneyTabBar } from "@/components/MoneyTabBar";
 import { Surface } from "@/components/Surface";
 import { StatStrip, StatTile } from "@/components/StatTile";
@@ -38,7 +37,6 @@ export default function CashFlow() {
 
   return (
     <>
-      <TopBar title="Cash Flow" subtitle="Money that actually moved — not profit." />
       <MoneyTabBar />
       <div className="app-page-shell">
         <Stagger className="space-y-5" step={0.05}>

@@ -3,7 +3,7 @@ import { QuickAdd } from "@/components/QuickAdd";
 import { PendingRecurringQueue } from "@/components/PendingRecurringQueue";
 import { SignalBanner } from "@/components/SignalBanner";
 import { LiquidRevenueExpenseChart } from "@/components/LiquidRevenueExpenseChart";
-import { PageHeader } from "@/components/PageHeader";
+import { HeaderActions, HeaderMeta } from "@/components/shell/HeaderSlots";
 import { Surface } from "@/components/Surface";
 import { StatTile } from "@/components/StatTile";
 import { Reveal, Stagger } from "@/components/Reveal";
@@ -83,19 +83,16 @@ export default function Dashboard() {
 
   return (
     <div className="app-page-shell">
-      <PageHeader
-        title="Summary"
-        /* The window the whole page covers, derived from the live filter. The
+      {/* The window the whole page covers, derived from the live filter. The
            preset name in the filter ("This Year") is not the same fact — it
-           means different dates in January and in September. */
-        meta={formatRangeLabel(range.start, range.end)}
-        actions={
-          <Button onClick={() => setQuickAddOpen(true)}>
-            <Plus className="h-4 w-4" />
-            Add transaction
-          </Button>
-        }
-      />
+           means different dates in January and in September. */}
+      <HeaderMeta>{formatRangeLabel(range.start, range.end)}</HeaderMeta>
+      <HeaderActions primary>
+        <Button onClick={() => setQuickAddOpen(true)}>
+          <Plus className="h-4 w-4" />
+          Add transaction
+        </Button>
+      </HeaderActions>
 
       {/*
         The page arrives top-down, 50ms between blocks.

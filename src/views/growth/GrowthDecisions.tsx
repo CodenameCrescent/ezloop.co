@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, Lightbulb } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
 import { buildPeriodRange } from "@/lib/period";
 import { generateInsights } from "@/lib/insightsEngine";
 import { buildGrowthActionsFromInsights, loadGrowthActionState, saveGrowthActionState, updateGrowthActionStatus, type GrowthAction, type GrowthActionStatus, type StoredGrowthActionMap } from "@/lib/growthActions";
@@ -115,10 +114,6 @@ export default function GrowthDecisions() {
 
   return (
     <>
-      <TopBar
-        title="Action Plan"
-        subtitle="Recommended actions generated from plain-English insights."
-      />
       <div className="space-y-6 px-4 py-4 sm:px-8 sm:py-6">
         <div className="grid gap-3 sm:grid-cols-4">
           <div className="rounded-2xl border border-card-border bg-card p-4">

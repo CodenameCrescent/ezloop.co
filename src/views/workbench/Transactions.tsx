@@ -1,5 +1,5 @@
 import { FileUp, Plus } from "lucide-react";
-import { PageHeader } from "@/components/PageHeader";
+import { HeaderActions } from "@/components/shell/HeaderSlots";
 import { ImportDialog } from "@/views/imports/ImportDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -54,24 +54,18 @@ export default function WorkbenchTransactions() {
 
   return (
     <div className="app-page-shell">
-      <PageHeader
-        title="Transactions"
-        subtitle="Every money movement — one unified ledger."
-        actions={
-          <>
-            <Button onClick={() => setQuickAddOpen(true)}>
-              <Plus className="h-4 w-4" />
-              Quick Add
-            </Button>
-            {/* Secondary, and second: one at a time stays the main way in, and a
-                spreadsheet is the other one. */}
-            <Button variant="outline" onClick={() => setImportOpen(true)}>
-              <FileUp className="h-4 w-4" />
-              Import
-            </Button>
-          </>
-        }
-      />
+      <HeaderActions primary>
+        <Button onClick={() => setQuickAddOpen(true)}>
+          <Plus className="h-4 w-4" />
+          Quick Add
+        </Button>
+        {/* Secondary, and second: one at a time stays the main way in, and a
+            spreadsheet is the other one. */}
+        <Button variant="outline" onClick={() => setImportOpen(true)}>
+          <FileUp className="h-4 w-4" />
+          Import
+        </Button>
+      </HeaderActions>
 
       <PendingRecurringQueue />
 

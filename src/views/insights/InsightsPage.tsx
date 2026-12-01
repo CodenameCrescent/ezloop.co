@@ -14,7 +14,6 @@ import {
   Users2,
   Wallet,
 } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
 import { InsightsPeriodProvider, type InsightsPeriodValue } from "@/lib/insightsContext";
 import { useGlobalPeriod } from "@/lib/globalPeriod";
 import { GlobalPeriodFilter } from "@/components/GlobalPeriodFilter";
@@ -118,8 +117,6 @@ export default function InsightsPage() {
 
   return (
     <>
-      <TopBar title="Insights" subtitle="Answers first: what your money is doing, what changed, and what to do next." />
-
       <div className="border-b border-[color:var(--pl-light-grey)] bg-[color:color-mix(in_srgb,var(--pl-bg)_72%,transparent)] px-4 py-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-[1500px] flex-col gap-3">
           <nav className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

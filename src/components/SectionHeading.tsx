@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * `font-bold` against `font-semibold`, and `tracking-wider` against
  * `tracking-widest` — all of them meaning "this is a section".
  *
- * Always renders an <h2>, because a page has exactly one <h1> and PageHeader
+ * Always renders an <h2>, because a page has exactly one <h1> and the layout's header
  * owns it.
  */
 export function SectionHeading({

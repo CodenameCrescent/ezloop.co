@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { TopBar } from "@/components/TopBar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,12 +18,11 @@ import {
   calculateTrueProfitPerTransaction,
 } from "@/lib/finance";
 
-/** `embedded` drops the TopBar so Plan › What-if can host these beside Scenarios. */
+/** `embedded` drops the page padding so Plan › What-if can host these beside Scenarios. */
 export default function Tools({ embedded = false }: { embedded?: boolean }) {
   const f = useFormatters();
   return (
     <>
-      {!embedded && <TopBar title="Tools" subtitle="Decision calculators for profit, offers, ads, and cash" />}
       <div className={embedded ? "grid grid-cols-2 gap-4" : "grid grid-cols-2 gap-4 px-8 py-6"}>
         <ProfitCalculator f={f} />
         <BreakEvenCalculator f={f} />

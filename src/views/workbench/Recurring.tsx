@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Plus, RefreshCw, Repeat2, Pause, Play, X, Pencil } from "lucide-react";
 import { toast } from "sonner";
-import { TopBar } from "@/components/TopBar";
+import { HeaderActions } from "@/components/shell/HeaderSlots";
 import { DataTable, EmptyState, type Column } from "@/components/DataTable";
 import { Tag, type TagTone } from "@/components/Tag";
 import { Button } from "@/components/ui/button";
@@ -141,22 +141,18 @@ export default function WorkbenchRecurring() {
 
   return (
     <>
-      <TopBar
-        title="Recurring"
-        subtitle="Subscriptions, rent, payroll, and any repeating money — posted automatically by the engine."
-        primaryAction={
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" className="gap-2" onClick={() => setAddOpen(true)}>
-              <Plus className="h-4 w-4" />
-              New recurring
-            </Button>
-            <Button variant="outline" size="sm" className="gap-2" onClick={() => schedulesQuery.refetch()}>
-              <RefreshCw className="h-4 w-4" />
-              Refresh
-            </Button>
-          </div>
-        }
-      />
+      <HeaderActions primary>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" className="gap-2" onClick={() => setAddOpen(true)}>
+            <Plus className="h-4 w-4" />
+            New recurring
+          </Button>
+          <Button variant="outline" size="sm" className="gap-2" onClick={() => schedulesQuery.refetch()}>
+            <RefreshCw className="h-4 w-4" />
+            Refresh
+          </Button>
+        </div>
+      </HeaderActions>
 
       <div className="app-page-shell">
         <section className="pl-glass">

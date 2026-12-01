@@ -7,7 +7,7 @@ import {
   useRevenueItems,
   useSeedDemo,
   useSettings,
-  useTransactions,
+  useAllTransactions,
   useUpdateSettings,
 } from "@/api/hooks";
 import { ledgerToLegacy, revenueItemToProduct } from "./ledgerAdapter";
@@ -92,9 +92,9 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     return { startDate: start.toISOString(), endDate: end.toISOString() };
   }, [historyDays]);
 
-  // 200 is the contract's max page size; the legacy store reads one page for its
-  // client-side adapters. TODO(R5): paginate via nextCursor if history exceeds a page.
-  const txnsQuery = useTransactions({ ...range, limit: 200 });
+  // The whole window, page by page: one 200-row page silently dropped older
+  // sales from Cash Flow, the Dashboard lists and Growth Decisions.
+  const txnsQuery = useAllTransactions(range);
   const revenueItemsQuery = useRevenueItems(range);
   const expenseItemsQuery = useExpenseItems(range);
   const settingsQuery = useSettings();

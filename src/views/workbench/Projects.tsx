@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Loader2, Plus, ReceiptText } from "lucide-react";
 import type { ProjectStatusShape } from "@workspace/api-contract";
-import { TopBar } from "@/components/TopBar";
+import { HeaderTitle } from "@/components/shell/HeaderSlots";
 import { Surface } from "@/components/Surface";
 import { Reveal, Stagger } from "@/components/Reveal";
 import { FigureSlot } from "@/components/FigureSlot";
@@ -235,10 +235,7 @@ export default function Projects() {
 
   return (
     <>
-      <TopBar
-        title={label.many}
-        subtitle={`What each one has earned, what it has cost, and what is left to bill`}
-      />
+      <HeaderTitle>{label.many}</HeaderTitle>
       <div className="app-page-shell">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="t-secondary max-w-2xl text-[color:var(--pl-ink-2)]">

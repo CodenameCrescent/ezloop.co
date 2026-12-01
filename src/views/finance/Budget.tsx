@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Plus, Sparkles } from "lucide-react";
 import type { EndpointResponse, listBudgets } from "@workspace/api-contract";
-import { TopBar } from "@/components/TopBar";
 import { MoneyTabBar } from "@/components/MoneyTabBar";
 import { Surface } from "@/components/Surface";
 import { Reveal, Stagger } from "@/components/Reveal";
@@ -126,7 +125,6 @@ export default function Budget() {
 
   return (
     <>
-      <TopBar title="Budget" subtitle="What you planned, against what actually happened" />
       <MoneyTabBar />
       <div className="app-page-shell">
         <div className="flex flex-wrap items-center justify-between gap-3">

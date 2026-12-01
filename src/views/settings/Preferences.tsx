@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { Sliders, Info } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useStore } from "@/lib/store";
@@ -42,10 +42,6 @@ export default function Preferences() {
 
   return (
     <>
-      <TopBar
-        title="Preferences"
-        subtitle="Customise how Profit Loop looks and behaves"
-      />
       <div className="app-page-shell max-w-3xl">
         {/* Theme switch removed: the app is light-only by decision (DESIGN.md). */}
         <Section title="Display Currency">
@@ -93,7 +89,7 @@ export default function Preferences() {
 
         <div className="flex items-center gap-2 text-xs text-muted-foreground pt-2">
           <Sliders className="h-3.5 w-3.5" />
-          <span>More preferences can be found in <a href="/settings" className="underline underline-offset-2 hover:text-foreground">General Settings</a>.</span>
+          <span>More preferences can be found in <Link href="/settings" className="underline underline-offset-2 hover:text-foreground">General Settings</Link>.</span>
         </div>
       </div>
     </>

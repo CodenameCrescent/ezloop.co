@@ -8,7 +8,7 @@ import { GLOBAL_PERIOD_PRESETS } from "@/lib/globalPeriodState";
  * period is a view setting, not an action, and spending the brand colour on it
  * would make every screen read orange.
  *
- * Every page mounts this through PageHeader, so it sits in the same spot on
+ * The layout's header (`shell/AppHeader.tsx`) mounts this, so it sits in the same spot on
  * every screen and all instances read one shared selection.
  */
 export function GlobalPeriodFilter({ className = "" }: { className?: string }) {

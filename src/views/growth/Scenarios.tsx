@@ -1,13 +1,12 @@
 import { useMemo, useState } from "react";
 import { BarChart3, Percent, Megaphone, ReceiptText } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useFormatters, useStore } from "@/lib/store";
 import { calculateProductUnitEconomics, calculateTrueProfitPerTransaction } from "@/lib/finance";
 
-/** `embedded` drops the TopBar so Plan > What-if can host this beside the calculators. */
+/** `embedded` drops the page padding so Plan > What-if can host this beside the calculators. */
 export default function Scenarios({ embedded = false }: { embedded?: boolean }) {
   const { products } = useStore();
   const f = useFormatters();
@@ -43,9 +42,6 @@ export default function Scenarios({ embedded = false }: { embedded?: boolean }) 
 
   return (
     <>
-      {!embedded && (
-        <TopBar title="Scenarios" subtitle="Test simple what-if decisions before changing prices, costs, or spend." />
-      )}
       <div className={embedded ? "" : "app-page-shell"}>
         <section className="grid gap-4 xl:grid-cols-[0.85fr_1.15fr]">
           <div className="rounded-2xl border border-card-border bg-card p-5">

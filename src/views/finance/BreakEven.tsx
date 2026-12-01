@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { BadgePercent, Calculator, Goal, Package, Target } from "lucide-react";
 import { formatQuantity, quantityFieldLabel } from "@workspace/domain";
-import { TopBar } from "@/components/TopBar";
 import { MoneyTabBar } from "@/components/MoneyTabBar";
 import { Surface } from "@/components/Surface";
 import { Reveal, Stagger } from "@/components/Reveal";
@@ -58,10 +57,6 @@ export default function BreakEven() {
 
   return (
     <>
-      <TopBar
-        title="Break-even"
-        subtitle="How much you have to sell before the period stops costing you money"
-      />
       <MoneyTabBar />
       <div className="app-page-shell">
         <Stagger className="space-y-5">

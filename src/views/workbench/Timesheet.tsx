@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { ChevronLeft, ChevronRight, FileUp, Plus, Trash2, Wand2 } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
+import { HeaderActions } from "@/components/shell/HeaderSlots";
 import { Button } from "@/components/ui/button";
 import { addHours, checkDay, isWeekend } from "@workspace/domain";
 import { figureStateSentence } from "@/lib/figureState";
@@ -60,23 +60,19 @@ export default function Timesheet() {
 
   return (
     <>
-      <TopBar
-        title="Hours"
-        subtitle="Where everyone's time went this week."
-        primaryAction={
-          <div className="flex items-center gap-2">
-            <Button size="sm" variant="outline" className="gap-2" onClick={() => setEstimateOpen(true)} disabled={!data}>
-              <Wand2 className="h-4 w-4" /> Estimate
-            </Button>
-            <Button size="sm" variant="outline" className="gap-2" onClick={() => setImportOpen(true)} disabled={!data}>
-              <FileUp className="h-4 w-4" /> Import
-            </Button>
-            <Button size="sm" className="gap-2" onClick={() => setAddOpen(true)} disabled={!data}>
-              <Plus className="h-4 w-4" /> Add a row
-            </Button>
-          </div>
-        }
-      />
+      <HeaderActions primary>
+        <div className="flex items-center gap-2">
+          <Button size="sm" variant="outline" className="gap-2" onClick={() => setEstimateOpen(true)} disabled={!data}>
+            <Wand2 className="h-4 w-4" /> Estimate
+          </Button>
+          <Button size="sm" variant="outline" className="gap-2" onClick={() => setImportOpen(true)} disabled={!data}>
+            <FileUp className="h-4 w-4" /> Import
+          </Button>
+          <Button size="sm" className="gap-2" onClick={() => setAddOpen(true)} disabled={!data}>
+            <Plus className="h-4 w-4" /> Add a row
+          </Button>
+        </div>
+      </HeaderActions>
       <div className="app-page-shell space-y-4">
         <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" variant="outline" onClick={() => shiftWeek(-7)}>

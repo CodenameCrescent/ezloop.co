@@ -1,4 +1,3 @@
-import { TopBar } from "@/components/TopBar";
 import Tools from "@/views/Tools";
 import Scenarios from "@/views/growth/Scenarios";
 
@@ -14,10 +13,6 @@ import Scenarios from "@/views/growth/Scenarios";
 export default function WhatIf() {
   return (
     <>
-      <TopBar
-        title="What-if"
-        subtitle="Try a decision before you make it — on one sale, or across a product."
-      />
       <div className="app-page-shell space-y-8">
         <section>
           <h2 className="mb-1 text-sm font-semibold">Change a price, cost, or ad spend</h2>

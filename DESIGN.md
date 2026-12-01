@@ -307,7 +307,7 @@ The dashboard headline, rebuilt against the owner's reference design.
 | A sentence restating the figures in words | Deleted. It said what the figure and the ring beside it already said |
 | Four figures in one bordered strip | Four separate cards, each with its own trend line. `StatStrip` stays for pages whose figures are read as a set |
 | No trend beside any figure | `Sparkline` + `StatTile.trend`. The delta answers "up or down since last time"; the line answers "is this where it has been" |
-| The period named only by a preset ("This Year") | `PageHeader meta` states the real window beside the title — a preset means different dates in January and in September |
+| The period named only by a preset ("This Year") | `HeaderMeta` states the real window beside the title — a preset means different dates in January and in September |
 | The donut swept in on mount | It does not animate: a sweep that cannot be landed can leave a wrong money split on screen |
 | `--pl-r-sm: 6px`, `--pl-r-md: 8px` | 10 / 16, matching the reference design. Still three radii; §4 rewritten to the new values |
 | Hero gradient picked to keep white text above 4.5:1 | The owner's two stops, `#ff4f30` → `#ff7d46`. White measures 3.27 and 2.54 — identity outranks the floor **on this one block only**, and §1 now says so out loud, with what follows from it |
